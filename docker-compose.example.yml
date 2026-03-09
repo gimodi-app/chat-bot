@@ -1,0 +1,13 @@
+services:
+  chatbot:
+    image: gimodi/chat-bot
+    restart: unless-stopped
+    environment:
+      - SERVER_ADDRESS=YOUR_SERVER_ADDRESS
+      - BOT_NAME=ChatBot
+      - OLLAMA_MODEL=kimi-k2.5:cloud
+      - OLLAMA_BASE_URL=https://ollama.com
+      - OLLAMA_API_KEY=YOUR_OLLAMA_API_KEY
+      - SYSTEM_PROMPT="You are a friendly chatbot. Keep your answers short and concise."
+    volumes:
+      - ./chatbot:/app/data
